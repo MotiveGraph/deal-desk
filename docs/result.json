@@ -1,0 +1,40 @@
+{
+  "command": "node try-case.mjs --json",
+  "observed": {
+    "both": 223500,
+    "choices": [
+      {
+        "release": [
+          "RM"
+        ],
+        "selection": [
+          "NM",
+          "RF",
+          "XT"
+        ]
+      },
+      {
+        "release": [
+          "XT"
+        ],
+        "selection": [
+          "NT",
+          "RM",
+          "XF"
+        ]
+      }
+    ],
+    "effectCount": 0,
+    "expired": "HOLD",
+    "flexible": 302500,
+    "foregone": 79000,
+    "individual": [
+      0,
+      0
+    ],
+    "lockedRenewal": "XT",
+    "refreshed": "REVIEW",
+    "unit": "USD cents"
+  },
+  "sample": true
+}

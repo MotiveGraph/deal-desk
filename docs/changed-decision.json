@@ -1,0 +1,31 @@
+{
+  "authority": "none",
+  "checked": [
+    "Availability at the chosen minute",
+    "Constrained and flexible contribution",
+    "Number of alternatives and minimum releases"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "alternatives": null,
+    "both_fixed": null,
+    "cost_of_commitments": null,
+    "flexible": null,
+    "minimum_releases": null,
+    "minutes_left": null,
+    "unit": "USD-cent"
+  },
+  "input_sha256": "fb7d1d17633df3e590b5ef083ed0613f4486b9c3bdbed1aaea6425d8b104c411",
+  "mode": "supplied",
+  "next": "Obtain current evidence before pricing any release. A withheld value cannot be booked as zero.",
+  "owner": "Commercial owner",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Real resource reservations",
+    "Owner consent to release work",
+    "Submit or send"
+  ],
+  "workflow": "deal-desk"
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "not": {
+      "required": [
+        "input_sha256"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "maxItems": 0
+      },
+      "facts": {
+        "maxProperties": 0
+      }
+    },
+    "required": [
+      "reason"
+    ]
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "enum": [
+          "REVIEW",
+          "HOLD"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "authority": {
+      "const": "none"
+    },
+    "checked": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "edition": {
+      "const": "0.3.0"
+    },
+    "external_actions": {
+      "const": 0
+    },
+    "facts": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "example",
+        "supplied"
+      ]
+    },
+    "next": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "const": "Commercial owner"
+    },
+    "reason": {
+      "pattern": "^[A-Z_]+$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "revenue-decision/1"
+    },
+    "state": {
+      "enum": [
+        "REVIEW",
+        "HOLD",
+        "UNVERIFIED",
+        "INVALID"
+      ]
+    },
+    "unchecked": {
+      "const": [
+        "Real resource reservations",
+        "Owner consent to release work",
+        "Submit or send"
+      ]
+    },
+    "workflow": {
+      "const": "deal-desk"
+    }
+  },
+  "required": [
+    "schema",
+    "workflow",
+    "edition",
+    "mode",
+    "owner",
+    "state",
+    "authority",
+    "external_actions",
+    "checked",
+    "unchecked",
+    "facts",
+    "next"
+  ],
+  "then": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "const": [
+          "Availability at the chosen minute",
+          "Constrained and flexible contribution",
+          "Number of alternatives and minimum releases"
+        ]
+      },
+      "facts": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {},
+          "both_fixed": {},
+          "cost_of_commitments": {},
+          "flexible": {},
+          "minimum_releases": {},
+          "minutes_left": {},
+          "unit": {}
+        },
+        "required": [
+          "alternatives",
+          "both_fixed",
+          "cost_of_commitments",
+          "flexible",
+          "minimum_releases",
+          "minutes_left",
+          "unit"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_sha256"
+    ]
+  },
+  "title": "A revenue decision for human review",
+  "type": "object"
+}

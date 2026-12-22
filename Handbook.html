@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Offer Design · Handbook</title>
+<style>
+:root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.61 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule)}.head,.layout{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.head{min-height:68px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:13px;flex-wrap:wrap}
+.head a{font-weight:650;font-size:18px;text-decoration:none}.head a:first-child{color:var(--ink)}.head a:last-child{font-size:15px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+aside{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding:0 10px 8px 4px}
+nav{display:grid;gap:3px;margin:15px 0}
+nav a{font-size:15px;line-height:1.3;color:var(--sub);text-decoration:none;padding:9px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent)}nav a[aria-current]{font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;min-width:0;width:100%;padding:10px 12px}
+label{font-weight:600;font-size:15px;display:block;margin:3px 0 8px}.nothing{color:var(--sub);font-size:15px}
+main{min-width:0;max-width:866px}article{padding-bottom:45px;overflow-wrap:anywhere;outline:none}article:focus-visible{outline:0}
+a{color:var(--link);text-underline-offset:3px}p{margin:1em 0}picture{display:block}picture img{display:block;width:100%;height:auto;border-radius:5px}
+h1:has(picture){margin:0}h1:has(picture)+p a{font-size:15px;display:inline-block;margin:2px 0}
+h1,h2,h3,h4{letter-spacing:-.023em;text-wrap:balance;line-height:1.2;margin:1.6em 0 .55em}
+h1{margin-top:0;font-size:clamp(29px,4vw,42px)}h2{border-bottom:1px solid var(--rule);padding-bottom:11px;font-size:clamp(22px,2.25vw,29px)}h3{font-size:21px}
+pre,code{font-family:Consolas,monospace;font-size:.9em}code{background:var(--soft);word-break:normal;white-space:normal;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#102a37;color:#e6f7f2;padding:18px 21px;line-height:1.47;border-radius:6px}
+pre code{white-space:pre-wrap;background:none;padding:0;font-size:1em}blockquote{margin:24px 0;padding:9px 17px;color:var(--sub);border-left:3px solid var(--accent)}
+.table{max-width:100%;overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;width:100%;text-align:left;line-height:1.46}
+th,td{border:1px solid var(--rule);vertical-align:top;padding:10px 12px;min-width:108px}th{background:var(--soft)}td:first-child{font-weight:550}
+li{margin:8px 0}ul,ol{padding-left:1.35em}
+.raw{border-top:1px solid var(--rule);padding:16px 0;color:var(--sub);font-size:15px}
+button{border:1px solid var(--rule);color:var(--link);background:var(--paper);border-radius:5px;font:inherit;min-height:44px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden],.mobile{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
+@media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Offer Design</a><a href="Review.html">Explore the case</a></div></header>
+<div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
+<label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
+<nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--operator-guide">Operator guide</a>
+<a href="#doc-docs--bring-your-data">Bring your own data</a>
+<a href="#doc-docs--decision-note">Can the team keep both commercial promises?</a>
+<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--desk">Which approval would you reopen?</a>
+<a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a>
+<a href="#doc-contributing">Report a discrepancy</a>
+<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Offer Design · Two promises reduce available contribution by $790. Find which commitment to revisit. Fictional example."></picture></h1>
+<p><a href="#doc-readme___try-the-deal-desk"><strong>Start here</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="#doc-docs--desk">Quote format</a>   ·   <a href="Review.html">Offline walkthrough</a></p>
+<p><strong>Two approvals cost $0 apiece in isolation and $790 together.</strong> Renewal wants Monday, Expansion wants Tuesday and Inbound can take either day. Find the smallest change that protects the best feasible contribution before making another promise.</p>
+<h2 id="doc-readme___try-the-deal-desk">Try the deal desk</h2>
+<p>Extract the whole ZIP or clone the repository. From its root, run the example with Node.js 22. No packages, keys or account needed.</p>
+<pre><code>node try-case.mjs</code></pre>
+<p>The <a href="try-case.mjs">exercise</a> checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add <code>--json</code> for the underlying figures.</p>
+<h2 id="doc-readme___what-the-approvals-cost-together">What the approvals cost together</h2>
+<picture>  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="940" alt="Keep either approval for $3,025. Keeping both brings contribution down to $2,235. Fictional example."></picture>
+<p><em>Fictional data.</em> <a href="Review.html">Open Review.html locally to compare three decisions</a> · <a href="docs/result.json">Inspect the numbers</a></p>
+<p>Run the calculation directly on <a href="examples/approvals.csv">six quote rows</a>.</p>
+<pre><code>node approval.mjs --quotes examples/approvals.csv --now 7</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th>What stays fixed</th><th>Monday</th><th>Tuesday</th><th>Friday</th><th>Contribution</th></tr></thead><tbody><tr><td>Renewal on Monday</td><td>Renewal</td><td>Inbound</td><td>Expansion</td><td>$3,025</td></tr><tr><td>Expansion on Tuesday</td><td>Inbound</td><td>Expansion</td><td>Renewal</td><td>$3,025</td></tr><tr><td>Both</td><td>Renewal</td><td>Expansion</td><td>Empty</td><td>$2,235</td></tr></tbody></table></div>
+<p>Inbound contributes $890. Moving either existing job to Friday costs $100. The resulting $790 is the value of flexibility <strong>under these quotes</strong>. The model cannot price goodwill, unlisted promises or a delivery failure.</p>
+<h2 id="doc-readme___change-one-assumption">Change one assumption</h2>
+<p>Set <code>locked</code> to <code>1</code> on the <code>RM</code> row in a copy outside the checkout. Run the same command with that path. Only <code>XT</code> can move. A locked placement is fixed outside the remaining optimization, so compare the change within each run. Never compare the two runs&#x27; flexible totals directly.</p>
+<p>Change <code>--now</code> to <code>10</code>. The quote expired at that tick. Expect <code>HOLD</code>, exit 3 and no joint price. Request a fresh quote from its issuer before recalculating. The first exercise tests a new fictional quote at tick 10.</p>
+<h2 id="doc-readme___adapt-the-calculation">Adapt the calculation</h2>
+<p><a href="#doc-docs--desk">Map a quote table or call the JavaScript functions</a>. Keep the same currency, cost basis and clock. Include all options that compete for a shared slot. The bounded solver handles up to six jobs, three choices each and four single-unit pools. It never approves an exception or books a resource.</p>
+<p><a href="#doc-docs--operator-guide___what-if-monday-is-unavailable">Challenge a capacity shortfall</a> · <a href="src/approval-cost.mjs">Price a commitment</a> · <a href="src/retention.mjs">Inspect the solver</a> · <a href="test/retention.test.mjs">Check the alternatives</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>Keeping both commitments costs $790 against the flexible plan. This is the fictional input for the folder command.</p>
+<pre><code>node handoff.mjs --example</code></pre>
+<p>Expect <code>REVIEW</code> and exit 0. Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___in-the-next-review">In the next review</h2>
+<p>For every exception, compare the contribution after all active commitments with the flexible baseline. Track concessions with no current quote separately.</p>
+<p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
+<p>Version 0.3.0. All worked records are fictional. The <a href="LICENSE">Apache 2.0 license</a> accompanies this edition. Open <a href="Handbook.html">Handbook.html</a> locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. <a href="#doc-security">Safe use and reporting</a> · <a href="#doc-contributing">Reproduce a discrepancy</a></p>
+<p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___prepare-a-decision-for-the-deal-desk">Prepare a decision for the deal desk</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--desk">Quote table and JavaScript API</a> · <a href="examples/approvals.csv">Worked rows</a></p>
+<p><strong>Decision owner</strong> — Sales and delivery owners must agree which promises are flexible. Finance supplies a common contribution basis. The calculation identifies a question to ask before anyone negotiates a change.</p>
+<h2 id="doc-docs--operator-guide___reconstruct-the-790">Reconstruct the $790</h2>
+<p>The six rows describe three jobs with two eligible placements each. The capacity on a day belongs to the pool. It is repeated on each eligible row and must never be summed across rows.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Constraint</th><th>Selected placements</th><th>Calculation</th></tr></thead><tbody><tr><td>Both promises stand</td><td>RM and XT</td><td>$1,250 + $985 = $2,235</td></tr><tr><td>Renewal stays</td><td>RM, NT and XF</td><td>$1,250 + $890 + $885 = $3,025</td></tr><tr><td>Expansion stays</td><td>NM, RF and XT</td><td>$890 + $1,150 + $985 = $3,025</td></tr></tbody></table></div>
+<p>Friday has capacity, but Inbound cannot use it. The $790 comes from adding Inbound at $890 and moving one commitment at a $100 cost. It is conditional contribution. There is no cash receipt or probability adjustment.</p>
+<h2 id="doc-docs--operator-guide___run-a-different-book">Run a different book</h2>
+<p>Copy <a href="examples/approvals.csv">approvals.csv</a> outside this directory. Each row must describe one available job-to-pool choice. Use simple opaque codes, a single USD cost basis and a shared integer clock. Set <code>prior=1</code> on a previous selection. Set <code>locked=1</code> when the choice cannot be reopened. Never soften a binding commitment for the sake of a higher result.</p>
+<pre><code>node approval.mjs --quotes examples/approvals.csv --now 7 --json</code></pre>
+<p>Keep the file as a single connected set. Splitting overlapping pools into separate jobs or runs creates artificial capacity. Pool capacity is 0 or 1. Maximum size is six jobs, three choices per job and four pools. Model a larger shared system outside this example.</p>
+<h3 id="doc-docs--operator-guide___two-independent-challenges">Two independent challenges</h3>
+<ol><li><strong>Protect a customer.</strong> Set <code>locked</code> on RM in a copy. The release proposal can only mention XT. Read <code>releases</code> and check which placement moves. Fixed commitments are outside the remaining flexible value.</li><li><strong>Price the threshold.</strong> Reduce <code>minor</code> on both Inbound options from <code>89000</code> to <code>10000</code>. Adding Inbound now pays for the $100 move exactly. Confirm <code>joint_cost_minor</code> is zero. A tie in contribution gives no economic reason to inconvenience a customer.</li></ol>
+<h2 id="doc-docs--operator-guide___interpret-the-response">Interpret the response</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Field or exit</th><th>Use</th></tr></thead><tbody><tr><td><code>required</code></td><td>Prior choices being priced together. Keep locked obligations separate.</td></tr><tr><td><code>single</code></td><td>Cost of each prior choice alone. These costs are not additive.</td></tr><tr><td><code>releases</code></td><td>Smallest alternative sets that recover the best feasible value. Each entry includes a complete placement selection for inspection.</td></tr><tr><td><code>review_before</code></td><td>First invalid quote tick in the current comparison. Reconfirm terms at that boundary.</td></tr><tr><td>Exit 2</td><td>Invalid file, eligibility flag, header or bound. Correct the input.</td></tr><tr><td>Exit 3</td><td>Hold. No actionable release proposal. Obtain valid terms or resolve the conflicting commitments.</td></tr></tbody></table></div>
+<h3 id="doc-docs--operator-guide___challenge-an-expired-quote">Challenge an expired quote</h3>
+<pre><code>node approval.mjs --quotes examples/approvals.csv --now 10 --json</code></pre>
+<p>Expect <code>HOLD</code> with an unavailable joint price and no suggested releases. Never change the clock to recover expired terms. <a href="try-case.mjs">The exercise</a> demonstrates a new quote edition at the same tick.</p>
+<h3 id="doc-docs--operator-guide___what-if-monday-is-unavailable">What if Monday is unavailable?</h3>
+<p>In a copy of the original table, set <code>locked=1</code> for RM. Set <code>capacity=0</code> for <strong>both</strong> Monday placements, RM and NM. Leave the quote clock at 7. The customer commitment still exists even though delivery capacity is gone. Expect exit 3, a Monday deficit and empty <code>selected</code> and <code>releases</code> lists. The output withholds each price. Escalate the shortfall to Delivery. Restore capacity only after confirming availability.</p>
+<h2 id="doc-docs--operator-guide___prepare-the-approval-note">Prepare the approval note</h2>
+<blockquote>Inbound cannot take Friday. Either existing customer could move there for $100 under the supplied terms. Ask the approval owner to confirm which customer can move before tick 10. Reopening one choice could recover $790. No reassignment has been made.</blockquote>
+<p>Attach the current quote edition, owner, clock, relevant placement IDs, binding obligations, unpriced customer impact and next review time. If neither customer can move, retain both promises and document why the third job cannot fit.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Commercial owner</strong> · Measure the joint cost of holding commitments while an alternative is feasible.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<p>Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<pre><code>node handoff.mjs --describe
+node handoff.mjs --example</code></pre>
+<p><strong>REVIEW</strong> · Keeping both commitments costs $790 against the flexible plan.</p>
+<p>The flexible schedule earns $3,025 and the fixed one earns $2,235. Two alternatives achieve the same optimum. A single release suffices. Do not add two copies of the $790.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.</p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>node handoff.mjs --init ../deal-desk-input
+node handoff.mjs --folder ../deal-desk-input --at 7</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>approvals.csv</code></td><td><a href="examples/approvals.csv">examples/approvals.csv</a></td></tr></tbody></table></div>
+<p>Record the tick and deadline using the same clock. Prices and contributions use USD cents. When the options expire, unavailable values are null. Do not book a null opportunity cost as zero.</p>
+<ul><li><code>--at</code> — Nonnegative whole minute on the quote clock.</li></ul>
+<p>Replace every example control when reviewing another period. No control defaults apply to a supplied folder.</p>
+<p><strong>Change one thing in a practice copy.</strong> Use --at 10 in the practice run. Compare the held result with minute 7. Check missing values before reporting a zero cost.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>HOLD</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p>Check the value of one release against the specific work it displaces. Confirm who can change terms.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Availability at the chosen minute</td><td>Real resource reservations</td></tr><tr><td>Constrained and flexible contribution</td><td>Owner consent to release work</td></tr><tr><td>Number of alternatives and minimum releases</td><td>Submit or send</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>node handoff.mjs --folder ../deal-desk-input --at 7 --save ../deal-desk-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Check the option IDs, exact minor units, capacity and exclusive expiry. Reissue any stale approvals.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--decision-note" tabindex="-1" aria-label="Can the team keep both commercial promises?"><h1 id="doc-docs--decision-note___can-the-team-keep-both-commercial-promises">Can the team keep both commercial promises?</h1>
+<p><strong>Take the conflict to the commercial owner.</strong> The flexible plan earns $3,025 of contribution. Locking both terms leaves $2,235. The combined cost is $790 even though either promise alone costs zero.</p>
+<h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
+<p>From the repository root, run these commands one at a time with the <a href="#doc-readme">documented runtime</a>. They create a new folder of fictional data next to the checkout. Use an empty destination. Leave the first folder unchanged for comparison.</p>
+<pre><code>node handoff.mjs --init ../deal-desk-input
+node handoff.mjs --folder ../deal-desk-input --at 7</code></pre>
+<p>Expect <strong><code>REVIEW</code> (exit 0)</strong>. Check the <a href="docs/example-decision.json">first decision</a> before interpreting a nonzero exit. The program cannot authorize an operational change.</p>
+<h2 id="doc-docs--decision-note___change-one-thing">Change one thing</h2>
+<p>Create a second copy of the practice data.</p>
+<pre><code>node handoff.mjs --init ../deal-desk-second</code></pre>
+<p>Change <code>--at 7</code> to <code>--at 10</code> in the folder command. Leave both commitments in place.</p>
+<pre><code>node handoff.mjs --folder ../deal-desk-second --at 10</code></pre>
+<p>Expect <strong><code>HOLD</code> (exit 3)</strong>. The quote has expired. The joint price is withheld. A missing price cannot be treated as a zero-cost change. Obtain fresh evidence from the issuer. Compare the <a href="docs/changed-decision.json">second decision</a> with the first. An invalid or unverified input supplies no decision amounts.</p>
+<h2 id="doc-docs--decision-note___take-it-to-the-owner">Take it to the owner</h2>
+<p><strong>Commercial owner</strong> · Show both alternatives that release one commitment. Compare the recovered contribution, which buyer would have to accept a change and how long the supporting quote remains valid.</p>
+<p>Keep this note in the approved internal system. Use a reference to restricted evidence instead of copying rows into the note.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
+<h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
+<p>For every exception, compare the contribution after all active commitments with the flexible baseline. Track concessions with no current quote separately.</p>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Offer Design</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--desk" tabindex="-1" aria-label="Which approval would you reopen?"><h1 id="doc-docs--desk___which-approval-would-you-reopen">Which approval would you reopen?</h1>
+<p>A capacity hold can look free on its own. The cost appears when a second team wants to keep a different promise. Use this comparison when the approvals are still reversible and the alternative placements are known.</p>
+<h2 id="doc-docs--desk___read-the-result-with-the-approval-owner">Read the result with the approval owner</h2>
+<p>Run from the repository root with Node 22 or later.</p>
+<pre><code>node approval.mjs --quotes examples/approvals.csv --now 7
+node approval.mjs --quotes examples/approvals.csv --now 7 --json</code></pre>
+<p>Each row in the <a href="examples/approvals.csv">quote table</a> pairs one job with one slot. All three days have capacity one. Renewal and Expansion each lose $100 by using Friday. Inbound contributes $890 and can use Monday or Tuesday only.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What we keep</th><th>Monday</th><th>Tuesday</th><th>Friday</th><th>Contribution</th><th>Loss vs flexible</th></tr></thead><tbody><tr><td>RM only</td><td>Renew</td><td>Inbound</td><td>Expand</td><td>$3,025</td><td>$0</td></tr><tr><td>XT only</td><td>Inbound</td><td>Expand</td><td>Renew</td><td>$3,025</td><td>$0</td></tr><tr><td>RM and XT</td><td>Renew</td><td>Expand</td><td>empty</td><td>$2,235</td><td>$790</td></tr></tbody></table></div>
+<p>Adding the individual losses would give $0. The joint loss is $890 less the $100 cost of moving one job. Either single release recovers the optimum. Ask the approval owner which customer can move, what was already promised and whether Friday is still available. A contractual lock stays fixed.</p>
+<h2 id="doc-docs--desk___use-a-different-quote-table">Use a different quote table</h2>
+<p>Copy the CSV outside the checkout. Keep the header and one unquoted record per possible placement. Use short, opaque identifiers with letters, digits, underscores and hyphens. Keep rejected alternatives with their eligibility flag when the reason needs review.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code>, <code>job</code>, <code>pool</code></td><td>Unique placement, stable job, shared resource</td></tr><tr><td><code>minor</code></td><td>Nonnegative integer contribution in USD cents on the same cost basis</td></tr><tr><td><code>capacity</code></td><td>0 or 1, identical on every row for a pool</td></tr><tr><td><code>eligible</code></td><td>1 only when the placement has current supporting evidence</td></tr><tr><td><code>prior</code></td><td>1 for a previous selection on the same terms</td></tr><tr><td><code>locked</code></td><td>1 when the selection cannot be released</td></tr><tr><td><code>terms</code>, <code>duty</code>, <code>issuer</code></td><td>Edition, obligation and responsible issuer</td></tr><tr><td><code>until</code></td><td>First invalid tick on the same clock as <code>--now</code></td></tr></tbody></table></div>
+<p>Compare at most six jobs, three options per job and four single-unit pools. Splitting a shared pool across files can double-count capacity. Use <code>--book</code> with an <code>option-book/1</code> object to preserve an earlier price, route or proof independently of current terms. A JSON array runs up to 500 independent books. The <a href="src/deal-desk.mjs">CSV converter</a> shows the full generated shape.</p>
+<h2 id="doc-docs--desk___embed-the-decision">Embed the decision</h2>
+<pre><code>import { readFileSync } from &#x27;node:fs&#x27;
+import { fromQuotes, approvalReview } from &#x27;./src/deal-desk.mjs&#x27;
+import { approvalCost } from &#x27;./src/approval-cost.mjs&#x27;
+
+const book = fromQuotes(readFileSync(&#x27;examples/approvals.csv&#x27;, &#x27;utf8&#x27;), 7)
+const desk = approvalReview(book)
+if (desk.state === &#x27;REVIEW&#x27;) console.log(desk.joint_cost_minor, desk.displaced_jobs)
+const detail = approvalCost(book) // inspect constraints before discussing a release</code></pre>
+<p>This table yields a joint cost of 79,000 cents. Keep the quote clock and currency with the result.</p>
+<p>A held result exits 3. Ask the issuer to resolve stale terms, missing eligibility or conflicting locks before rerunning the whole book. Invalid input exits 2. A successful review exits 0 and leaves capacity and approvals untouched. The calculation values the options supplied. Relationship cost, delivery risk and unlisted obligations remain with the owner.</p><p class="raw"><a href="docs/desk.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--shared-materials" tabindex="-1" aria-label="Files also available in Revenue Skills"><h1 id="doc-docs--shared-materials___files-also-available-in-revenue-skills">Files also available in Revenue Skills</h1>
+<p>These files in Offer Design 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Offer Design</th><th>Revenue Skills</th></tr></thead><tbody><tr><td><code>docs/example-decision.json</code></td><td><code>examples/agenda/deal-desk.json</code></td></tr></tbody></table></div>
+<h2 id="doc-docs--shared-materials___which-copy-are-you-using">Which copy are you using?</h2>
+<p>For the copies in Revenue Skills, see its <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/LICENSE">MIT license</a> and <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/NOTICE.md">scope and exclusions</a>. Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.</p>
+<p>The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the <a href="LICENSE">project terms</a> and <a href="#doc-docs--design--readme">design notices</a> for this edition.</p>
+<p><a href="#doc-readme">Return to Offer Design</a></p><p class="raw"><a href="docs/shared-materials.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
+<p>Start from a fresh copy of Offer Design 0.3.0 with Node.js 22. Run <code>node try-case.mjs</code> from its root. Keep the first result, then vary one input in a separate fictional copy. Record the command, changed field, expected decision, actual decision and the evidence that would reverse it. Check both a refusal and its repair. Include the original deadline, currency and scope where relevant.</p>
+<p>Do not upload real records. The maintainer handles changes and releases. Read <a href="#doc-security">safe use and reporting</a> before sharing any reproduction.</p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-offer-design">Safe use of Offer Design</h1>
+<p>This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.</p>
+<p>Use opaque job IDs and hypothetical terms. A proof can disclose competing commitments and prices. The solver has no authorization or resource reservation service.</p>
+<h2 id="doc-security___report-a-concern">Report a concern</h2>
+<p>The maintainer is <strong>samuelgtm</strong>. Pause use of the affected copy. Record the edition, command, expected behavior and a minimal invented input. Keep security reports private. Use an established confidential channel with the maintainer if you already have one. If you do not, retain the report locally until a verified channel is available. No public inbox or response time is promised.</p>
+<p>If an output may have affected a real decision, notify the responsible system owner through your own approved process. A replay of this example cannot reverse an action in another system.</p>
+<h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<script>
+const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
+const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
+const index=pages.map((p,i)=>(items[i].textContent+' '+p.textContent).toLowerCase())
+function filter(){
+  const words=search.value.toLowerCase().trim().split(/\s+/)
+  items.forEach((item,i)=>{item.hidden=!words.every(w=>index[i].includes(w))})
+  document.querySelector('.nothing').hidden=items.some(el=>!el.hidden)
+}
+function setMenu(open){
+  aside.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  if(open) search.focus()
+}
+function display(focus){
+  const target=document.getElementById(location.hash.slice(1))||pages[0]
+  const here=target.closest('article')||pages[0]
+  setMenu(false)
+  if(search.value){search.value="";filter()}
+  items.forEach((a,i)=>{
+    pages[i].hidden=pages[i]!==here
+    if (pages[i]===here) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  if (focus) here.focus({preventScroll:true})
+  if(here===target) window.scrollTo(0,0)
+  else target.scrollIntoView()
+}
+search.addEventListener('input',filter)
+menu.addEventListener('click',()=>setMenu(!aside.classList.contains('open')))
+aside.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('open')){setMenu(false);menu.focus()}})
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if (link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname) display(true)
+})
+window.addEventListener('hashchange',()=>display(true))
+document.documentElement.classList.add('enhanced')
+display(false)
+</script></body></html>

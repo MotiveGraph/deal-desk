@@ -1,0 +1,7 @@
+id,job,pool,minor,capacity,eligible,prior,locked,terms,duty,issuer,until
+RM,Renew,Mon,125000,1,1,1,0,Quote5,onboard,Desk,10
+RF,Renew,Fri,115000,1,1,0,0,Quote5,onboard,Desk,10
+XT,Expand,Tue,98500,1,1,1,0,Quote5,onboard,Desk,10
+XF,Expand,Fri,88500,1,1,0,0,Quote5,onboard,Desk,10
+NM,Inbound,Mon,89000,1,1,0,0,Quote5,onboard,Desk,10
+NT,Inbound,Tue,89000,1,1,0,0,Quote5,onboard,Desk,10

@@ -1,0 +1,43 @@
+{
+  "authority": "none",
+  "checks": [
+    "Availability at the chosen minute",
+    "Constrained and flexible contribution",
+    "Number of alternatives and minimum releases"
+  ],
+  "commands": [
+    "node handoff.mjs --describe",
+    "node handoff.mjs --example",
+    "node handoff.mjs --init ../deal-desk-input",
+    "node handoff.mjs --folder ../deal-desk-input --at 7"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "approvals.csv": "examples/approvals.csv"
+  },
+  "not_checked": [
+    "Real resource reservations",
+    "Owner consent to release work",
+    "Submit or send"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {
+    "at": "Nonnegative whole minute on the quote clock"
+  },
+  "purpose": "Measure the joint cost of holding commitments while an alternative is feasible.",
+  "recovery": "Check the option IDs, exact minor units, capacity and exclusive expiry. Reissue any stale approvals.",
+  "reviewer": "Commercial owner",
+  "runtime": "Node.js 22.18",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "deal-desk"
+}
