@@ -1,30 +1,28 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Deal Desk · Two promises reduce available contribution by $790. Find which commitment to revisit. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Deal Desk · See what a new promise would displace before you approve it.">
 </picture></h1>
 
-[**Start here**](#try-the-deal-desk) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+**Find the smallest change that makes room for a new deal.** A renewal and an expansion can each look harmless in isolation. Together they can occupy every slot a new buyer could accept.
 
-**Two approvals cost $0 apiece in isolation and $790 together.** Renewal wants Monday, Expansion wants Tuesday and Inbound can take either day. Find the smallest change that protects the best feasible contribution before making another promise.
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Solver](src/retention.mjs)
 
-## Try the deal desk
-
-Extract the whole ZIP or clone the repository. From its root, run the example with Node.js 22. No packages, keys or account needed.
-
-~~~sh
-node try-case.mjs
-~~~
-
-The [exercise](try-case.mjs) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
+| The joint cost of keeping promises | What to expect |
+| --- | --- |
+| **Bring** | One row per job and resource option, including contribution, eligibility, capacity, existing promises and expiry. |
+| **Read** | The best feasible contribution, the cost of honoring current promises and the alternatives unlocked by revisiting them. |
+| **Commercial owner** | Show the owner which work each alternative displaces. Only an authorized reviewer can release a commitment. |
 
 ## What the approvals cost together
+
+In the fictional schedule, either promise alone costs nothing. Keeping both costs $790 in contribution. The renewal occupies Monday and the expansion takes Tuesday. The new buyer needs one of those two slots.
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
   <img src="docs/decision.svg" width="940" alt="Keep either approval for $3,025. Keeping both brings contribution down to $2,235. Fictional example.">
 </picture>
 
-*Fictional data.* [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
+[Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 Run the calculation directly on [six quote rows](examples/approvals.csv).
 
@@ -40,6 +38,43 @@ node approval.mjs --quotes examples/approvals.csv --now 7
 
 Inbound contributes $890. Moving either existing job to Friday costs $100. The resulting $790 is the value of flexibility **under these quotes**. The model cannot price goodwill, unlisted promises or a delivery failure.
 
+## Use your own data
+
+Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+node handoff.mjs --init ../deal-desk-input
+node handoff.mjs --folder ../deal-desk-input --at 7
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Replace `--at 7` with the current minute on your quote clock. Keep the inputs and results outside Git.
+
+**Read the result.** Compare `flexible` with `both_fixed`. Their difference is `cost_of_commitments`. Use `minimum_releases` to size the negotiation. Open the detailed calculation to see the options.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. Keeping both commitments costs $790 against the flexible plan.
+
+~~~sh
+node handoff.mjs --example
+~~~
+
+Expect `REVIEW` and exit 0. Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Try the deal desk
+
+From the project root, use Node.js 22.18 to run the fictional case locally.
+
+~~~sh
+node try-case.mjs
+~~~
+
+The [exercise](try-case.mjs) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
+
 ## Change one assumption
 
 Set `locked` to `1` on the `RM` row in a copy outside the checkout. Run the same command with that path. Only `XT` can move. A locked placement is fixed outside the remaining optimization, so compare the change within each run. Never compare the two runs' flexible totals directly.
@@ -52,23 +87,13 @@ Change `--now` to `10`. The quote expired at that tick. Expect `HOLD`, exit 3 an
 
 [Challenge a capacity shortfall](docs/operator-guide.md#what-if-monday-is-unavailable) · [Price a commitment](src/approval-cost.mjs) · [Inspect the solver](src/retention.mjs) · [Check the alternatives](test/retention.test.mjs)
 
-## Review a folder
-
-Keeping both commitments costs $790 against the flexible plan. This is the fictional input for the folder command.
-
-~~~sh
-node handoff.mjs --example
-~~~
-
-Expect `REVIEW` and exit 0. Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 For every exception, compare the contribution after all active commitments with the flexible baseline. Track concessions with no current quote separately.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+If a release depends on a buyer’s answer, model the delay and expiry separately in [Wait or Act](https://github.com/MotiveGraph/wait-or-act).
 
 ## Scope and feedback
 

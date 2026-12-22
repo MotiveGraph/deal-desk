@@ -4,22 +4,11 @@
 
 **Commercial owner** · Measure the joint cost of holding commitments while an alternative is feasible.
 
-## Reproduce the supplied decision
-
-Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-node handoff.mjs --describe
-node handoff.mjs --example
-~~~
-
-**REVIEW** · Keeping both commitments costs $790 against the flexible plan.
-
-The flexible schedule earns $3,025 and the fixed one earns $2,235. Two alternatives achieve the same optimum. A single release suffices. Do not add two copies of the $790.
-
-[Inspect the fictional decision](example-decision.json). Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -47,6 +36,8 @@ Replace every example control when reviewing another period. No control defaults
 [See the changed decision](changed-decision.json) · Expected state `HOLD`.
 
 ## What to take to the meeting
+
+**Commercial owner** — Compare `flexible` with `both_fixed`. Their difference is `cost_of_commitments`. Use `minimum_releases` to size the negotiation. Open the detailed calculation to see the options.
 
 Check the value of one release against the specific work it displaces. Confirm who can change terms.
 
@@ -78,6 +69,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Check the option IDs, exact minor units, capacity and exclusive expiry. Reissue any stale approvals.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+node handoff.mjs --describe
+node handoff.mjs --example
+~~~
+
+**REVIEW** · Keeping both commitments costs $790 against the flexible plan.
+
+The flexible schedule earns $3,025 and the fixed one earns $2,235. Two alternatives achieve the same optimum. A single release suffices. Do not add two copies of the $790.
+
+[Inspect the fictional decision](example-decision.json). Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.
 
 ## Local operating limits
 
