@@ -1,8 +1,8 @@
 # Files also available in Revenue Skills
 
-These files in Offer Design 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.
+These files in Deal Desk 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.
 
-| Offer Design | Revenue Skills |
+| Deal Desk | Revenue Skills |
 | --- | --- |
 | `docs/example-decision.json` | `examples/agenda/deal-desk.json` |
 
@@ -12,4 +12,4 @@ For the copies in Revenue Skills, see its [MIT license](https://github.com/ai-gt
 
 The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the [project terms](../LICENSE) and [design notices](design/README.md) for this edition.
 
-[Return to Offer Design](../README.md)
+[Return to Deal Desk](../README.md)

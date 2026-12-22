@@ -1,4 +1,4 @@
-# Offer Design
+# Deal Desk
 
 > Measure the joint cost of holding commitments while an alternative is feasible.
 

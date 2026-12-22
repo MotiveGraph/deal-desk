@@ -46,4 +46,4 @@ Keep this note in the approved internal system. Use a reference to restricted ev
 
 For every exception, compare the contribution after all active commitments with the flexible baseline. Track concessions with no current quote separately.
 
-[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Offer Design](../README.md)
+[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Deal Desk](../README.md)

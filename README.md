@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Offer Design · Two promises reduce available contribution by $790. Find which commitment to revisit. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Deal Desk · Two promises reduce available contribution by $790. Find which commitment to revisit. Fictional example.">
 </picture></h1>
 
 [**Start here**](#try-the-deal-desk) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
