@@ -5,6 +5,8 @@
 
 **Find the smallest change that makes room for a new deal.** A renewal and an expansion can each look harmless in isolation. Together they can occupy every slot a new buyer could accept.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Solver](src/retention.mjs)
 
 | The joint cost of keeping promises | What to expect |
