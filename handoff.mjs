@@ -78,7 +78,23 @@ function save(path,receipt){
   writeFileSync(file,JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600})
 }
 
+function brief(out){
+  const lines=[out.state + '  ' + out.owner + (out.mode === 'example' ? '  /  Fictional example' : '')]
+  const f=out.facts
+  if(f && Object.keys(f).length && ['REVIEW','HOLD'].includes(out.state)){
+    const money=n => Number.isSafeInteger(n) ?
+      (n<0?'-':'')+'$'+Math.floor(Math.abs(n)/100).toLocaleString('en-US')+'.'+String(Math.abs(n)%100).padStart(2,'0') : 'unavailable'
+    lines.push('Flexible plan  ' + money(f.flexible), 'Both promises fixed  ' + money(f.both_fixed))
+    lines.push('Combined cost  ' + money(f.cost_of_commitments) + '. Count displaced work once.')
+    lines.push('Minimum releases  ' + (f.minimum_releases ?? 'unavailable') + '. Minutes left  ' + f.minutes_left + '.')
+  }
+  lines.push(out.next)
+  return lines.join('\n')
+}
+
 function main(args){
+  const human=args.includes('--brief')
+  if(human)args=args.filter(x=>x!=='--brief')
   if(args[0]==='--describe'&&args.length===1)return say(manifest)
   if(args[0]==='--help'&&args.length===1)return console.log(manifest.commands.join('\n'))
   let target
@@ -142,7 +158,8 @@ function main(args){
     process.exitCode=2
     return
   }
-  say(out)
+  if(human)console.log(brief(out))
+  else say(out)
   process.exitCode=codes[out.state]
 }
 main(process.argv.slice(2))

@@ -13,6 +13,8 @@
 | **Read** | The best feasible contribution, the cost of honoring current promises and the alternatives unlocked by revisiting them. |
 | **Commercial owner** | Show the owner which work each alternative displaces. Only an authorized reviewer can release a commitment. |
 
+Run `node handoff.mjs --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## What the approvals cost together
 
 In the fictional schedule, either promise alone costs nothing. Keeping both costs $790 in contribution. The renewal occupies Monday and the expansion takes Tuesday. The new buyer needs one of those two slots.

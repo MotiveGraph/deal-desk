@@ -51,6 +51,6 @@ if (desk.state === 'REVIEW') console.log(desk.joint_cost_minor, desk.displaced_j
 const detail = approvalCost(book) // inspect constraints before discussing a release
 ```
 
-This table yields a joint cost of 79,000 cents. Keep the quote clock and currency with the result.
+Making both commitments costs $790. Keep the quote clock and currency with the result.
 
 A held result exits 3. Ask the issuer to resolve stale terms, missing eligibility or conflicting locks before rerunning the whole book. Invalid input exits 2. A successful review exits 0 and leaves capacity and approvals untouched. The calculation values the options supplied. Relationship cost, delivery risk and unlisted obligations remain with the owner.
