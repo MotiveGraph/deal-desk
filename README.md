@@ -5,7 +5,7 @@
 
 **Find the smallest change that makes room for a new deal.** A renewal and an expansion can each look harmless in isolation. Together they can occupy every slot a new buyer could accept.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Solver](src/retention.mjs)
 
@@ -41,6 +41,20 @@ node approval.mjs --quotes examples/approvals.csv --now 7
 | Both | Renewal | Expansion | Empty | $2,235 |
 
 Inbound contributes $890. Moving either existing job to Friday costs $100. The resulting $790 is the value of flexibility **under these quotes**. The model cannot price goodwill, unlisted promises or a delivery failure.
+
+## What does keeping both promises cost?
+
+Fictional replay with one change to the input.
+
+| Quote clock | Minute 7 | Minute 10 |
+| --- | --- | --- |
+| Flexible contribution | $3,025 | Unavailable |
+| Cost of both commitments | $790 | Unavailable |
+| Review | [REVIEW](docs/example-decision.json) | [HOLD](docs/changed-decision.json) |
+
+Keeping both commitments leaves $2,235 at minute 7. Once the approval expires, refresh the terms before quoting a cost.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the terms route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#terms)
 
 ## Use your own data
 
