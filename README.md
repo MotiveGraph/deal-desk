@@ -52,6 +52,37 @@ Keeping both commitments leaves $2,235 at minute 7. Once the approval expires, r
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the terms route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#terms)
 
+## Review the cost of competing commitments
+
+**Bring these records.** An approvals export with decision windows and contribution on the same quote clock. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/MotiveGraph/approval-graph)
+
+From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/deal-desk
+python -I -B -S agent.py run ../packets/deal-desk --at 7 --save ../deal-desk-decision.json
+~~~
+
+**Expected result · `REVIEW`.** The fixed commitments cost $790 against the flexible plan. Compare the alternatives before giving up a commitment. A business hold exits with code 3. The sample uses quote minute `7`. For a real run, replace both clock arguments with the current quote minute.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `deal-desk/` are `approvals.csv`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../deal-desk-cut
+python -I -B -S gtm.py run-all ../deal-desk-cut --exports ../packets --only deal-desk --deal-at 7 --out ../deal-desk-checks
+python -I -B -S gtm.py dashboard ../deal-desk-cut --run ../deal-desk-checks --out ../deal-desk-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `deal-desk-checks/run.json` with the source cut. For a terms review, add the approval register and run `connect.py` with the terms route.
+
+</details>
+
 ## Use your own data
 
 Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
