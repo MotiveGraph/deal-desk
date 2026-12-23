@@ -56,11 +56,12 @@ Keeping both commitments leaves $2,235 at minute 7. Once the approval expires, r
 
 **Bring these records.** An approvals export with decision windows and contribution on the same quote clock. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/MotiveGraph/approval-graph)
 
-From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/deal-desk
-python -I -B -S agent.py run ../packets/deal-desk --at 7 --save ../deal-desk-decision.json
+python -I -B -S agent.py preflight ../packets/deal-desk --save ../deal-desk-ready.json
+python -I -B -S agent.py run ../packets/deal-desk --at 7 --expect ../deal-desk-ready.json --save ../deal-desk-decision.json
 ~~~
 
 **Expected result · `REVIEW`.** The fixed commitments cost $790 against the flexible plan. Compare the alternatives before giving up a commitment. A business hold exits with code 3. The sample uses quote minute `7`. For a real run, replace both clock arguments with the current quote minute.
