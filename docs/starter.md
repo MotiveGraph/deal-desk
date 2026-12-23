@@ -1,5 +1,9 @@
 # Deal Desk agent starter
 
+## Combine both checks
+
+> Run `python -I -B -S agent.py combined example` in this checkout. Read stdout even on a hold. Explain the cost of keeping the commitments, the last viable delay and the downside of waiting. Stop if prices or clock values disagree. Label the case fictional. For private work request the files and controls in [the combined input guide](combined.md). Keep all processing local. Never send or write to a CRM.
+
 ## Rehearse with the bundled case
 
 > From the trusted deal-desk checkout, run `python -I -B -S agent.py example`. Read the JSON even on exit 3. Draft a deal desk memo. Compare flexible and committed contribution, quantify the joint cost once and identify the minimum release count. Explain what expires and who needs to review it. Label the result fictional. Cite the exact fields or stop reason. Explain which conclusion changes in [the second case](changed-decision.json) and why. Use only local files.

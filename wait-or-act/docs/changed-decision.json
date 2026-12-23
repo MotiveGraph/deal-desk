@@ -1,0 +1,42 @@
+{
+  "authority": "none",
+  "checked": [
+    "Yes, no and silence outcomes",
+    "Strict expected gain and floor",
+    "Deadline and remaining delay budget"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "ask_recommendation": "B1_NOW",
+    "floor_ok": false,
+    "guarantee": -5000,
+    "has_weights": true,
+    "last_wait_minutes": 5,
+    "reasons": [
+      "FALLBACK_CLOSED_AT_REPLY",
+      "FLOOR_BREACH",
+      "NO_STRICT_MEAN_GAIN"
+    ],
+    "slack_minutes": -1,
+    "strict_yes_above": {
+      "denominator": 32,
+      "numerator": 23
+    },
+    "unit": "USD-cent",
+    "wait_minutes": 6,
+    "worst_loss": 115000
+  },
+  "input_sha256": "1726122a2ac4bb2635a24bf027d3cbe161b2a9c85d2e4778d7950f45295f1396",
+  "mode": "supplied",
+  "next": "Pause the clarification. Verify the immediate fallback and any missing evidence with the deal owner.",
+  "owner": "Deal owner",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Accuracy of response weights",
+    "Real permissions at a future reply",
+    "Contact or acceptance"
+  ],
+  "workflow": "wait-or-act"
+}

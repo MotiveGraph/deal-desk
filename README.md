@@ -3,19 +3,15 @@
   <img src="docs/cover.svg" width="1200" alt="Deal Desk · See what a new promise would displace before you approve it.">
 </picture></h1>
 
-**Find the smallest change that makes room for a new deal.** A renewal and an expansion can each look harmless in isolation. Together they can occupy every slot a new buyer could accept.
+**Price the commitments, then check how long the seller can wait for a reply.** Deal Desk compares competing offers under shared capacity. Its Wait or Act module checks the fallback deadline against those exact terms.
 
-[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+```sh
+python -I -B -S agent.py combined example
+```
 
-[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Quote format](docs/desk.md) &nbsp; · &nbsp; [Solver](src/retention.mjs)
+The example puts **$790** at stake. A reply can take up to **two minutes** before the fallback closes. If the quote and response policy disagree, the review stops.
 
-| The joint cost of keeping promises | What to expect |
-| --- | --- |
-| **Bring** | One row per job and resource option, including contribution, eligibility, capacity, existing promises and expiry. |
-| **Read** | The best feasible contribution, the cost of honoring current promises and the alternatives unlocked by revisiting them. |
-| **Commercial owner** | Show the owner which work each alternative displaces. Only an authorized reviewer can release a commitment. |
-
-Run `node handoff.mjs --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+[**Run with your exports**](docs/combined.md) · [Wait or Act](wait-or-act/README.md) · [CSV templates](docs/export-fields.md) · [Agent starter](docs/starter.md)
 
 ## What the approvals cost together
 
@@ -111,10 +107,10 @@ For every exception, compare the contribution after all active commitments with 
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
 
-If a release depends on a buyer’s answer, model the delay and expiry separately in [Wait or Act](https://github.com/MotiveGraph/wait-or-act).
+If a release depends on a buyer’s answer, check the [reply window](docs/combined.md) against the same quote.
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. The [Apache 2.0 license](LICENSE) accompanies this edition. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+Version 0.3.0. All worked records are fictional. The existing [Apache 2.0 license](LICENSE) covers the Deal Desk material. The [Wait or Act module](wait-or-act/RIGHTS.md) retains its own terms. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)

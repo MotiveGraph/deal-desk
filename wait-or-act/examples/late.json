@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "atReply": true,
+    "atUse": true
+  },
+  "policy": {
+    "canReview": true,
+    "current": true,
+    "delay": 6,
+    "fee": 5000,
+    "mass": {
+      "no": 1,
+      "silence": 1,
+      "yes": 2
+    },
+    "minimum": 105000,
+    "now": 6,
+    "premium": {
+      "until": 14,
+      "value": 160000
+    },
+    "rights": true,
+    "standard": {
+      "until": 12,
+      "value": 110000
+    },
+    "unit": "USD-cent",
+    "version": "question-policy/1"
+  }
+}

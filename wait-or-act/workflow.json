@@ -1,0 +1,41 @@
+{
+  "authority": "none",
+  "checks": [
+    "Yes, no and silence outcomes",
+    "Strict expected gain and floor",
+    "Deadline and remaining delay budget"
+  ],
+  "commands": [
+    "node handoff.mjs --describe",
+    "node handoff.mjs --example",
+    "node handoff.mjs --init ../../wait-or-act-input",
+    "node handoff.mjs --folder ../../wait-or-act-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "policy.json": "examples/early.json"
+  },
+  "not_checked": [
+    "Accuracy of response weights",
+    "Real permissions at a future reply",
+    "Contact or acceptance"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Decide whether to ask for a clarification while a fallback remains valuable.",
+  "recovery": "Recheck the option cut, remaining time, minimum result and weights. Keep missing response evidence explicit.",
+  "reviewer": "Deal owner",
+  "runtime": "Node.js 22.18",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "wait-or-act"
+}

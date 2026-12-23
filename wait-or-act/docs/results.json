@@ -1,0 +1,326 @@
+[
+  {
+    "arguments": [
+      "wait.mjs",
+      "examples/early.json",
+      "--json"
+    ],
+    "case": "Safe fallback",
+    "exit": 0,
+    "result": {
+      "authority": "none",
+      "external_actions": 0,
+      "last_wait": 5,
+      "now": 6,
+      "periods": [
+        {
+          "can_flip": true,
+          "choice": "ASK_FOR_REVIEW",
+          "delay": 1,
+          "due": 7,
+          "floor_ok": true,
+          "guaranteed": 105000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 130000
+          },
+          "reasons": [],
+          "threshold": {
+            "denominator": 10,
+            "numerator": 1
+          },
+          "through": 5,
+          "worst_loss": 5000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 6,
+          "due": 12,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 75000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": {
+            "denominator": 32,
+            "numerator": 23
+          },
+          "through": 7,
+          "worst_loss": 115000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 8,
+          "due": 14,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": -5000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "PREMIUM_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": null,
+          "through": 100000,
+          "worst_loss": 115000
+        }
+      ],
+      "recheck_at_reply": true,
+      "schema": "wait-review/1",
+      "selected": {
+        "can_flip": true,
+        "choice": "ASK_FOR_REVIEW",
+        "delay": 2,
+        "due": 8,
+        "floor_ok": true,
+        "guaranteed": 105000,
+        "immediate": 110000,
+        "mean": {
+          "denominator": 1,
+          "numerator": 130000
+        },
+        "reasons": [],
+        "threshold": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "worst_loss": 5000
+      },
+      "unit": "USD-cent",
+      "weighted": true
+    }
+  },
+  {
+    "arguments": [
+      "wait.mjs",
+      "examples/late.json",
+      "--json"
+    ],
+    "case": "Fallback expired",
+    "exit": 0,
+    "result": {
+      "authority": "none",
+      "external_actions": 0,
+      "last_wait": 5,
+      "now": 6,
+      "periods": [
+        {
+          "can_flip": true,
+          "choice": "ASK_FOR_REVIEW",
+          "delay": 1,
+          "due": 7,
+          "floor_ok": true,
+          "guaranteed": 105000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 130000
+          },
+          "reasons": [],
+          "threshold": {
+            "denominator": 10,
+            "numerator": 1
+          },
+          "through": 5,
+          "worst_loss": 5000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 6,
+          "due": 12,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 75000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": {
+            "denominator": 32,
+            "numerator": 23
+          },
+          "through": 7,
+          "worst_loss": 115000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 8,
+          "due": 14,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": -5000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "PREMIUM_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": null,
+          "through": 100000,
+          "worst_loss": 115000
+        }
+      ],
+      "recheck_at_reply": true,
+      "schema": "wait-review/1",
+      "selected": {
+        "can_flip": false,
+        "choice": "B1_NOW",
+        "delay": 6,
+        "due": 12,
+        "floor_ok": false,
+        "guaranteed": -5000,
+        "immediate": 110000,
+        "mean": {
+          "denominator": 1,
+          "numerator": 75000
+        },
+        "reasons": [
+          "FALLBACK_CLOSED_AT_REPLY",
+          "FLOOR_BREACH",
+          "NO_STRICT_MEAN_GAIN"
+        ],
+        "threshold": {
+          "denominator": 32,
+          "numerator": 23
+        },
+        "worst_loss": 115000
+      },
+      "unit": "USD-cent",
+      "weighted": true
+    }
+  },
+  {
+    "arguments": [
+      "wait.mjs",
+      "examples/closed.json",
+      "--json"
+    ],
+    "case": "Both expired",
+    "exit": 0,
+    "result": {
+      "authority": "none",
+      "external_actions": 0,
+      "last_wait": 5,
+      "now": 6,
+      "periods": [
+        {
+          "can_flip": true,
+          "choice": "ASK_FOR_REVIEW",
+          "delay": 1,
+          "due": 7,
+          "floor_ok": true,
+          "guaranteed": 105000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 130000
+          },
+          "reasons": [],
+          "threshold": {
+            "denominator": 10,
+            "numerator": 1
+          },
+          "through": 5,
+          "worst_loss": 5000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 6,
+          "due": 12,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": 75000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": {
+            "denominator": 32,
+            "numerator": 23
+          },
+          "through": 7,
+          "worst_loss": 115000
+        },
+        {
+          "can_flip": false,
+          "choice": "B1_NOW",
+          "delay": 8,
+          "due": 14,
+          "floor_ok": false,
+          "guaranteed": -5000,
+          "immediate": 110000,
+          "mean": {
+            "denominator": 1,
+            "numerator": -5000
+          },
+          "reasons": [
+            "FALLBACK_CLOSED_AT_REPLY",
+            "PREMIUM_CLOSED_AT_REPLY",
+            "FLOOR_BREACH",
+            "NO_STRICT_MEAN_GAIN"
+          ],
+          "threshold": null,
+          "through": 100000,
+          "worst_loss": 115000
+        }
+      ],
+      "recheck_at_reply": true,
+      "schema": "wait-review/1",
+      "selected": {
+        "can_flip": false,
+        "choice": "B1_NOW",
+        "delay": 8,
+        "due": 14,
+        "floor_ok": false,
+        "guaranteed": -5000,
+        "immediate": 110000,
+        "mean": {
+          "denominator": 1,
+          "numerator": -5000
+        },
+        "reasons": [
+          "FALLBACK_CLOSED_AT_REPLY",
+          "PREMIUM_CLOSED_AT_REPLY",
+          "FLOOR_BREACH",
+          "NO_STRICT_MEAN_GAIN"
+        ],
+        "threshold": null,
+        "worst_loss": 115000
+      },
+      "unit": "USD-cent",
+      "weighted": true
+    }
+  }
+]

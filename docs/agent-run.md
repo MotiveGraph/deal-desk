@@ -1,4 +1,8 @@
-# Run deal-desk from an agent
+# Combined and independent reviews
+
+Run `python -I -B -S agent.py combined describe` for the [combined review](combined.md) or `python -I -B -S agent.py wait-or-act describe` for [Wait or Act](../wait-or-act/docs/agent-run.md). The original commands below still review capacity alone.
+
+## Run deal-desk from an agent
 
 Check capacity and locked commitments at the quote minute. Keep contribution separate from contract value.
 
