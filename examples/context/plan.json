@@ -1,0 +1,163 @@
+{
+  "schema": "reviewed-plan/1",
+  "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+  "entity": "deal-e2841bbeb3d7d325c8097136",
+  "approval": "terms",
+  "reviewed_by": "desk-a",
+  "register_sha256": "379e8eb63ad68b55d9cf060d1faf560ac47cdd8ca6a40b4d94adbc54c3b01731",
+  "before_sha256": "edeadd2cdb8aa80089313f7041615d7884df21608ef891fcaa09b2de61679611",
+  "bindings": {
+    "expiry": "2027-01-12T00:00:00Z",
+    "owner": "seller-b3e3b2c6f057afdd4c022101",
+    "options": {
+      "base": {
+        "price_minor": 12500,
+        "revision": "v1",
+        "rival": false
+      }
+    },
+    "policy": "standard-v3",
+    "price_minor": 12500,
+    "quote": "q17-v1",
+    "seats": 12,
+    "unit": "USD-cent",
+    "schedule": {
+      "onboarding": {
+        "end": "2027-01-14T00:00:00Z",
+        "start": "2027-01-13T00:00:00Z"
+      }
+    }
+  },
+  "paths": [
+    {
+      "fact": "expiry",
+      "steps": [
+        {
+          "approval": "terms",
+          "relation": "restricts",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "owner",
+      "steps": [
+        {
+          "approval": "ownership",
+          "relation": "owns",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "options",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "policy",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "restricts",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "price_minor",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "quote",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "seats",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "unit",
+      "steps": [
+        {
+          "approval": "pricing",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "fact": "schedule",
+      "steps": [
+        {
+          "approval": "staffing",
+          "relation": "restricts",
+          "status": "confirmed"
+        },
+        {
+          "approval": "terms",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    }
+  ]
+}

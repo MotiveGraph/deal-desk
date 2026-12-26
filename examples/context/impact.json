@@ -1,0 +1,880 @@
+{
+  "affected": [
+    "forecast",
+    "outreach",
+    "ownership",
+    "pricing",
+    "terms"
+  ],
+  "after": {
+    "corrections": [
+      {
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 17,
+          "sha256": "dde3bd796cb5e6d5ebc4a29f9fcce4a66c7d190a61243467344e47d804a22f3b"
+        },
+        "prior": "marketing-1",
+        "relation": "corrects",
+        "revision": "marketing-2",
+        "status": "asserted"
+      },
+      {
+        "evidence_ref": {
+          "cut_id": "edition-7",
+          "record": 14,
+          "sha256": "0208351c5d5d127585e493e5fe051d271fe66a1aa03b10406b32c82dead46248"
+        },
+        "prior": "owner-1",
+        "relation": "corrects",
+        "revision": "owner-2",
+        "status": "asserted"
+      },
+      {
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 16,
+          "sha256": "055c44ed84f01d059e5f5eccc69bfcbe6663773e8f6799f56968c3183351c733"
+        },
+        "prior": "price_minor-1",
+        "relation": "corrects",
+        "revision": "price_minor-2",
+        "status": "asserted"
+      },
+      {
+        "evidence_ref": {
+          "cut_id": "edition-6",
+          "record": 13,
+          "sha256": "ede14ef89e9963725a32e8bb4683af4b6f5b97c5176000f4d8a81226b26714a5"
+        },
+        "prior": "reviewer-1",
+        "relation": "corrects",
+        "revision": "reviewer-2",
+        "status": "asserted"
+      },
+      {
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 15,
+          "sha256": "5225f862c8be0ea1ef149c7272c36bba46d25db0c60fa1352a646dc4e58658ce"
+        },
+        "prior": "seats-1",
+        "relation": "corrects",
+        "revision": "seats-2",
+        "status": "asserted"
+      }
+    ],
+    "facts": {
+      "expiry": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 10,
+          "sha256": "f6403d66648f4ca309f4dc9a8e57e7cfd367b7937692fdb3e4410a260f4c1055"
+        },
+        "id": "expiry-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "expiry",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "instant",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "2027-01-12T00:00:00Z"
+      },
+      "marketing": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 17,
+          "sha256": "dde3bd796cb5e6d5ebc4a29f9fcce4a66c7d190a61243467344e47d804a22f3b"
+        },
+        "id": "marketing-2",
+        "observed_at": "2027-01-08T00:00:00Z",
+        "predicate": "marketing",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": "marketing-1",
+        "type": "boolean",
+        "valid_from": "2027-01-03T00:00:00Z",
+        "valid_to": null,
+        "value": false
+      },
+      "options": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 8,
+          "sha256": "2f6e2b81d9858097f11c55595a990526425752a2a79da22750860b4e29fa57fb"
+        },
+        "id": "options-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "options",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "options",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": {
+          "base": {
+            "price_minor": 12500,
+            "revision": "v1",
+            "rival": false
+          }
+        }
+      },
+      "owner": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-7",
+          "record": 14,
+          "sha256": "0208351c5d5d127585e493e5fe051d271fe66a1aa03b10406b32c82dead46248"
+        },
+        "id": "owner-2",
+        "observed_at": "2027-01-07T00:00:00Z",
+        "predicate": "owner",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": "owner-1",
+        "type": "seller",
+        "valid_from": "2027-01-04T00:00:00Z",
+        "valid_to": null,
+        "value": "seller-c8d638c3c9e6c36592653e6a"
+      },
+      "policy": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 6,
+          "sha256": "ba827e21c543169c649bd5259490438e5369395803fcd6b0aa47a39859393383"
+        },
+        "id": "policy-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "policy",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "revision",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "standard-v3"
+      },
+      "price_minor": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 16,
+          "sha256": "055c44ed84f01d059e5f5eccc69bfcbe6663773e8f6799f56968c3183351c733"
+        },
+        "id": "price_minor-2",
+        "observed_at": "2027-01-08T00:00:00Z",
+        "predicate": "price_minor",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": "price_minor-1",
+        "type": "minor",
+        "valid_from": "2027-01-03T00:00:00Z",
+        "valid_to": null,
+        "value": 11900
+      },
+      "quote": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 5,
+          "sha256": "a71d9f337ef9fcc07882e6a09e5b6465cb79d3368979cf4854f86c7573d0e2e9"
+        },
+        "id": "quote-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "quote",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "revision",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "q17-v1"
+      },
+      "reviewer": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-6",
+          "record": 13,
+          "sha256": "ede14ef89e9963725a32e8bb4683af4b6f5b97c5176000f4d8a81226b26714a5"
+        },
+        "id": "reviewer-2",
+        "observed_at": "2027-01-06T00:00:00Z",
+        "predicate": "reviewer",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": "reviewer-1",
+        "type": "role",
+        "valid_from": "2027-01-05T00:00:00Z",
+        "valid_to": null,
+        "value": "desk-b"
+      },
+      "schedule": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 9,
+          "sha256": "13e21b7d303d13f0ebf60f4e402e3bc5cf99abc7747084b7acb95aaab3a83603"
+        },
+        "id": "schedule-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "schedule",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "schedule",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": {
+          "onboarding": {
+            "end": "2027-01-14T00:00:00Z",
+            "start": "2027-01-13T00:00:00Z"
+          }
+        }
+      },
+      "seats": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-8",
+          "record": 15,
+          "sha256": "5225f862c8be0ea1ef149c7272c36bba46d25db0c60fa1352a646dc4e58658ce"
+        },
+        "id": "seats-2",
+        "observed_at": "2027-01-08T00:00:00Z",
+        "predicate": "seats",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": "seats-1",
+        "type": "quantity",
+        "valid_from": "2027-01-03T00:00:00Z",
+        "valid_to": null,
+        "value": 9
+      },
+      "sso": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 11,
+          "sha256": "f734062b3b27c43fde8047c5a893f45525dbc27a5a0f09f38fba57ad3ad4c092"
+        },
+        "id": "sso-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "sso",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "boolean",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": true
+      },
+      "unit": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 7,
+          "sha256": "7b4d53cdc966d1f351da73de0c754b7ed96c8ddb6d79fa2fb18b0feb249dc18c"
+        },
+        "id": "unit-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "unit",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "unit",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "USD-cent"
+      }
+    },
+    "known_at": "2027-01-09T00:00:00Z",
+    "valid_at": "2027-01-05T00:00:00Z"
+  },
+  "authority": "none",
+  "before": {
+    "corrections": [],
+    "facts": {
+      "expiry": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 10,
+          "sha256": "f6403d66648f4ca309f4dc9a8e57e7cfd367b7937692fdb3e4410a260f4c1055"
+        },
+        "id": "expiry-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "expiry",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "instant",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "2027-01-12T00:00:00Z"
+      },
+      "marketing": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 12,
+          "sha256": "7eba92b34cb87564c7f2177c6df142a3d0ebbb38a4d95f8405ffce37fa54b0c4"
+        },
+        "id": "marketing-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "marketing",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "boolean",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": true
+      },
+      "options": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 8,
+          "sha256": "2f6e2b81d9858097f11c55595a990526425752a2a79da22750860b4e29fa57fb"
+        },
+        "id": "options-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "options",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "options",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": {
+          "base": {
+            "price_minor": 12500,
+            "revision": "v1",
+            "rival": false
+          }
+        }
+      },
+      "owner": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 1,
+          "sha256": "0d9e4ee577dff0b48bbfc8fe908ed3877fad73e59180d131b5f357a183cd12f1"
+        },
+        "id": "owner-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "owner",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "seller",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "seller-b3e3b2c6f057afdd4c022101"
+      },
+      "policy": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 6,
+          "sha256": "ba827e21c543169c649bd5259490438e5369395803fcd6b0aa47a39859393383"
+        },
+        "id": "policy-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "policy",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "revision",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "standard-v3"
+      },
+      "price_minor": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 3,
+          "sha256": "718d5fab0fe6296ae7f1fc9d9acb68a0cb26aab70ed30ae42998ed13f6210709"
+        },
+        "id": "price_minor-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "price_minor",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "minor",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": 12500
+      },
+      "quote": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 5,
+          "sha256": "a71d9f337ef9fcc07882e6a09e5b6465cb79d3368979cf4854f86c7573d0e2e9"
+        },
+        "id": "quote-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "quote",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "revision",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "q17-v1"
+      },
+      "reviewer": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 2,
+          "sha256": "89ca00b027e0302a4987a1caf3a1b9ffbdf631d57730f1e4ed7dbd81f682da21"
+        },
+        "id": "reviewer-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "reviewer",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "role",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "desk-a"
+      },
+      "schedule": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 9,
+          "sha256": "13e21b7d303d13f0ebf60f4e402e3bc5cf99abc7747084b7acb95aaab3a83603"
+        },
+        "id": "schedule-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "schedule",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "schedule",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": {
+          "onboarding": {
+            "end": "2027-01-14T00:00:00Z",
+            "start": "2027-01-13T00:00:00Z"
+          }
+        }
+      },
+      "seats": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 4,
+          "sha256": "dbab3aa67ccfd8043d0e67a098b743c7d3306f93613666408b15ee09045f1744"
+        },
+        "id": "seats-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "seats",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "quantity",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": 12
+      },
+      "sso": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 11,
+          "sha256": "f734062b3b27c43fde8047c5a893f45525dbc27a5a0f09f38fba57ad3ad4c092"
+        },
+        "id": "sso-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "sso",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "boolean",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": true
+      },
+      "unit": {
+        "entity": "deal-e2841bbeb3d7d325c8097136",
+        "evidence_ref": {
+          "cut_id": "edition-2",
+          "record": 7,
+          "sha256": "7b4d53cdc966d1f351da73de0c754b7ed96c8ddb6d79fa2fb18b0feb249dc18c"
+        },
+        "id": "unit-1",
+        "observed_at": "2027-01-02T00:00:00Z",
+        "predicate": "unit",
+        "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+        "supersedes": null,
+        "type": "unit",
+        "valid_from": "2027-01-01T00:00:00Z",
+        "valid_to": null,
+        "value": "USD-cent"
+      }
+    },
+    "known_at": "2027-01-05T00:00:00Z",
+    "valid_at": "2027-01-05T00:00:00Z"
+  },
+  "entity": "deal-e2841bbeb3d7d325c8097136",
+  "expired": false,
+  "external_actions": 0,
+  "new_task_keys": [
+    "274f1de7c08e6d60a7e73ec312adbdba76c6f2bd79a3ab2e6fc9a4a42a069780",
+    "65ce4cfd8a3e862fda283709856533d42b0492b7ed0e1837328ab19b5aecf631",
+    "f78cf8c90fe370ff28a4208addbcff8bc03b6e4d7b3d129b7d1851b7fea7ce2d",
+    "679282a901eaf7e5d232e5eab3387ae5a4e6b9df1edbc1b86b04ac548c691997",
+    "e007852ab052b0fa21780d03729d6ba221ebae6242e03b964e10c2aa22f023b3"
+  ],
+  "paths": {
+    "forecast": [
+      {
+        "changed": true,
+        "fact": "price_minor",
+        "steps": [
+          {
+            "approval": "forecast",
+            "relation": "supports",
+            "status": "inferred"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "seats",
+        "steps": [
+          {
+            "approval": "forecast",
+            "relation": "supports",
+            "status": "inferred"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "unit",
+        "steps": [
+          {
+            "approval": "forecast",
+            "relation": "supports",
+            "status": "inferred"
+          }
+        ]
+      }
+    ],
+    "outreach": [
+      {
+        "changed": true,
+        "fact": "marketing",
+        "steps": [
+          {
+            "approval": "outreach",
+            "relation": "restricts",
+            "status": "asserted"
+          }
+        ]
+      }
+    ],
+    "ownership": [
+      {
+        "changed": true,
+        "fact": "owner",
+        "steps": [
+          {
+            "approval": "ownership",
+            "relation": "owns",
+            "status": "confirmed"
+          }
+        ]
+      }
+    ],
+    "pricing": [
+      {
+        "changed": false,
+        "fact": "options",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "policy",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "restricts",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "price_minor",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "quote",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "seats",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "unit",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          }
+        ]
+      }
+    ],
+    "security": [
+      {
+        "changed": false,
+        "fact": "sso",
+        "steps": [
+          {
+            "approval": "security",
+            "relation": "supports",
+            "status": "asserted"
+          }
+        ]
+      }
+    ],
+    "staffing": [
+      {
+        "changed": false,
+        "fact": "schedule",
+        "steps": [
+          {
+            "approval": "staffing",
+            "relation": "restricts",
+            "status": "confirmed"
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "changed": false,
+        "fact": "expiry",
+        "steps": [
+          {
+            "approval": "terms",
+            "relation": "restricts",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "owner",
+        "steps": [
+          {
+            "approval": "ownership",
+            "relation": "owns",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "options",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "policy",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "restricts",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "price_minor",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "quote",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": true,
+        "fact": "seats",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "unit",
+        "steps": [
+          {
+            "approval": "pricing",
+            "relation": "supports",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "changed": false,
+        "fact": "schedule",
+        "steps": [
+          {
+            "approval": "staffing",
+            "relation": "restricts",
+            "status": "confirmed"
+          },
+          {
+            "approval": "terms",
+            "relation": "depends_on",
+            "status": "confirmed"
+          }
+        ]
+      }
+    ]
+  },
+  "query": "impact",
+  "register_sha256": "379e8eb63ad68b55d9cf060d1faf560ac47cdd8ca6a40b4d94adbc54c3b01731",
+  "schema": "decision-context/1",
+  "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+  "sha256": "5570cf702320a919edf04fa48e626b4d4bc150fba65867d36f7caccdc9b39ae2",
+  "simulation": false,
+  "state": "HOLD",
+  "tasks": [
+    {
+      "approval": "forecast",
+      "causes": [
+        "price_minor",
+        "seats"
+      ],
+      "human_gate": true,
+      "reviewer": "desk-b",
+      "task_key": "274f1de7c08e6d60a7e73ec312adbdba76c6f2bd79a3ab2e6fc9a4a42a069780"
+    },
+    {
+      "approval": "outreach",
+      "causes": [
+        "marketing"
+      ],
+      "human_gate": true,
+      "reviewer": "desk-b",
+      "task_key": "65ce4cfd8a3e862fda283709856533d42b0492b7ed0e1837328ab19b5aecf631"
+    },
+    {
+      "approval": "ownership",
+      "causes": [
+        "owner"
+      ],
+      "human_gate": true,
+      "reviewer": "desk-b",
+      "task_key": "f78cf8c90fe370ff28a4208addbcff8bc03b6e4d7b3d129b7d1851b7fea7ce2d"
+    },
+    {
+      "approval": "pricing",
+      "causes": [
+        "price_minor",
+        "seats"
+      ],
+      "human_gate": true,
+      "reviewer": "desk-b",
+      "task_key": "679282a901eaf7e5d232e5eab3387ae5a4e6b9df1edbc1b86b04ac548c691997"
+    },
+    {
+      "approval": "terms",
+      "causes": [
+        "owner",
+        "price_minor",
+        "seats"
+      ],
+      "human_gate": true,
+      "reviewer": "desk-b",
+      "task_key": "e007852ab052b0fa21780d03729d6ba221ebae6242e03b964e10c2aa22f023b3"
+    }
+  ],
+  "unaffected": [
+    "security",
+    "staffing"
+  ]
+}
