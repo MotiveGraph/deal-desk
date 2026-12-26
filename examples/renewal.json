@@ -1,0 +1,32 @@
+{
+  "schema": "renewal-plan/1",
+  "scope": "fictional-west",
+  "source_sha256": "ed8b693aab57686b4d290e08f36a4d366d231521fa81f745c305b5ef5242282c",
+  "cases": {
+    "R-17": {
+      "currency": "USD",
+      "budget_minor": 155000,
+      "min_margin_bps": 2500,
+      "demand": [10, 14, 16],
+      "suggested": "fast",
+      "options": [
+        {"id": "fast", "discount_minor": 0, "cost_minor": 7600, "capacity": 12, "lead_days": 2, "expires": "2027-03-01"},
+        {"id": "reserve", "discount_minor": 500, "cost_minor": 7600, "capacity": 16, "lead_days": 4, "expires": "2027-02-28"},
+        {"id": "slow", "discount_minor": 500, "cost_minor": 7800, "capacity": 15, "lead_days": 5, "expires": "2027-02-28"},
+        {"id": "floor", "discount_minor": 1500, "cost_minor": 7600, "capacity": 18, "lead_days": 3, "expires": "2027-02-28"},
+        {"id": "late", "discount_minor": 0, "cost_minor": 7000, "capacity": 20, "lead_days": 8, "expires": "2027-03-03"},
+        {"id": "lapsed", "discount_minor": 0, "cost_minor": 6000, "capacity": 20, "lead_days": 1, "expires": "2027-02-19"}
+      ]
+    },
+    "R-09": {
+      "currency": "EUR",
+      "budget_minor": 90000,
+      "min_margin_bps": 2000,
+      "demand": [8, 10],
+      "suggested": "standard",
+      "options": [
+        {"id": "standard", "discount_minor": 0, "cost_minor": 6300, "capacity": 10, "lead_days": 5, "expires": "2027-03-10"}
+      ]
+    }
+  }
+}
