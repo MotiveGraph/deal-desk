@@ -1,8 +1,5 @@
-Motive Graph — rights notice
+# Wait or Act licensing
 
-This edition adds no project-wide open-source license. Permissions granted
-with separate distributions of the same material remain unchanged.
+The original code, instructions, documentation and fictional examples in this module are available under the [MIT license](LICENSE). Keep the copyright and permission notice with copies or substantial portions. This module is distributed separately from the [Apache-2.0 terms for Deal Desk](../LICENSE).
 
-Third-party material remains subject to its own terms. References to public
-research identify the source of an observation and do not transfer rights
-to a source work.
+Brand names, marks and original illustrations are excluded from this MIT grant. Third-party materials keep their own terms. Existing permissions for previously distributed copies remain in effect. See the [earlier shared files](docs/shared-materials.md).

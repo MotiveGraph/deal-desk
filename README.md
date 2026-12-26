@@ -143,6 +143,6 @@ If a release depends on a buyer’s answer, check the [reply window](docs/combin
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. The existing [Apache 2.0 license](LICENSE) covers the Deal Desk material. The [Wait or Act module](wait-or-act/RIGHTS.md) retains its own terms. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+Version 0.3.0. All worked records are fictional. The existing [Apache 2.0 license](LICENSE) covers the Deal Desk material. The [Wait or Act module](wait-or-act/RIGHTS.md) uses MIT. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)

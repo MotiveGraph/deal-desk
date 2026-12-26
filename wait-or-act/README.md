@@ -19,4 +19,4 @@ A two-minute wait risks $50. At six minutes the fallback has expired and the wor
 
 ## Rights and history
 
-The original [rights notice](RIGHTS.md) applies to this module. See [shared materials](docs/shared-materials.md) for specific files with separate permissions. The [original repository](https://github.com/MotiveGraph/wait-or-act) preserves the release history.
+This module uses the [MIT license](LICENSE). See the [scope](RIGHTS.md). See [shared materials](docs/shared-materials.md) for specific files with separate permissions. The [original repository](https://github.com/MotiveGraph/wait-or-act) preserves the release history.
