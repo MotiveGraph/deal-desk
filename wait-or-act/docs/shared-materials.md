@@ -1,6 +1,6 @@
 # Files also available in Revenue Skills
 
-These files in Wait or Act 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the module root and Revenue Skills root, respectively.
+These files in Wait or Act 0.4.0 match the corresponding files distributed in Revenue Skills 0.4.0 byte for byte. The paths start at the module root and Revenue Skills root, respectively.
 
 | Wait or Act | Revenue Skills |
 | --- | --- |
@@ -17,7 +17,7 @@ These files in Wait or Act 0.3.0 match the corresponding files distributed in Re
 
 ## Which copy are you using?
 
-For the copies in Revenue Skills, see its [MIT license](https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/LICENSE) and [scope and exclusions](https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/NOTICE.md). Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.
+For the copies in Revenue Skills, see its [MIT license](https://github.com/ai-gtm-co/revenue-skills/blob/v0.4.0/LICENSE) and [scope and exclusions](https://github.com/ai-gtm-co/revenue-skills/blob/v0.4.0/NOTICE.md). Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.
 
 The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the [project terms](../RIGHTS.md) for this edition.
 

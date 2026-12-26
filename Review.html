@@ -53,7 +53,7 @@ footer{padding:19px 0;border-top:1px solid var(--rule);justify-content:flex-star
 <article id="choice2"><figure><div class="source">Quote 5 / Tick 10</div><strong>No price</strong><p class="measure">the quoted terms expired</p><div class="graphic"><ol class="trail"><li><span>Quote status</span><b>HOLD</b></li><li><span>Joint cost</span><b>Unavailable</b></li><li><span>Release options</span><b>Withheld</b></li></ol></div><figcaption>Use a fresh quote from the issuer. Do not infer a zero cost.</figcaption></figure><div class="copy"><div class="eyebrow">03 / 03</div><h2>Withhold the recommendation</h2><p>At tick 10 the quoted terms lapse. Do not treat a missing price as zero. The exercise obtains a fresh fictional edition at tick 10. Its first invalid tick is 16.</p><a href="try-case.mjs">Inspect the renewal</a></div></article></div>
 <section class="commands"><div><h2>Reproduce the result</h2>
 <p>Run this in the extracted folder with Node.js 22. No packages or account needed.</p></div><code>node try-case.mjs</code></section>
-<footer><a href="docs/result.json">Result data</a><a href="try-case.mjs">Exercise source</a><a href="SECURITY.md">Safe use</a><span>Version 0.3.0</span></footer>
+<footer><a href="docs/result.json">Result data</a><a href="try-case.mjs">Exercise source</a><a href="SECURITY.md">Safe use</a><span>Version 0.4.0</span></footer>
 </main>
 <script>
 const buttons = [...document.querySelectorAll('nav button')]

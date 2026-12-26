@@ -5,7 +5,7 @@
     "Strict expected gain and floor",
     "Deadline and remaining delay budget"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "ask_recommendation": "ASK_FOR_REVIEW",
@@ -23,7 +23,7 @@
     "wait_minutes": 2,
     "worst_loss": 5000
   },
-  "input_sha256": "a489693e941086b6a4c98d024718bd9c451f16f03fd9b1183564c326aceb1e04",
+  "input_sha256": "7fe7b8c9b7ace4eb7bb988cafac7e34a66d403170c065b2092fa459e2d7c553d",
   "mode": "example",
   "next": "Review the question internally. Recheck permission and the deadline at reply.",
   "owner": "Deal owner",

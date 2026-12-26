@@ -2,6 +2,14 @@
 
 > Measure the joint cost of holding commitments while an alternative is feasible.
 
+## Version 0.4.0
+
+- Start in the complete repository or extracted release with `node handoff.mjs --example --brief` using Node.js 22.18. This example requires no account.
+- [Agent entry](agent.py) uses Python 3.12 and Node.js 22.18. Run `python -I -B -S agent.py example` for a machine-readable decision.
+- Bind capacity and timing to an independently reviewed option register. Run `python -I -B -S agent.py combined example --strict`.
+- [License](LICENSE) · [Scope and exclusions](wait-or-act/RIGHTS.md) · [Report a discrepancy](CONTRIBUTING.md)
+- Keep source data private. REVIEW (0) requires a person. HOLD (3) and UNVERIFIED (4) are completed business outcomes. INVALID (2) means the input needs repair. No result grants authority to act.
+
 ## Local use
 
 - [Operating contract](workflow.json) lists files, parameters, commands and outcomes.

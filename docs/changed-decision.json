@@ -5,7 +5,7 @@
     "Constrained and flexible contribution",
     "Number of alternatives and minimum releases"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "alternatives": null,
@@ -16,7 +16,7 @@
     "minutes_left": null,
     "unit": "USD-cent"
   },
-  "input_sha256": "fb7d1d17633df3e590b5ef083ed0613f4486b9c3bdbed1aaea6425d8b104c411",
+  "input_sha256": "39f34fcab1670d7a9f6191aa3058b0cdb4fada404ba15ffc1bedddb73e13af16",
   "mode": "supplied",
   "next": "Obtain current evidence before pricing any release. A withheld value cannot be booked as zero.",
   "owner": "Commercial owner",
