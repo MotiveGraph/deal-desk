@@ -1,0 +1,22 @@
+{
+  "schema": "quote-scope/1",
+  "scope": "north",
+  "object": "deal-e9e4bb2e0402636c",
+  "quote": "offer-17",
+  "quote_revision": "Quote5",
+  "issuer": "Desk",
+  "unit": "USD-cent",
+  "clock": "call-1-minutes",
+  "duty": "onboard",
+  "price_basis": "net-contribution",
+  "valid_from": 5,
+  "valid_until": 10,
+  "option_revisions": {
+    "RM": "v1",
+    "RF": "v1",
+    "XT": "v1",
+    "XF": "v1",
+    "NM": "v1",
+    "NT": "v1"
+  }
+}

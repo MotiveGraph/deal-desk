@@ -3,10 +3,12 @@
   <img src="docs/cover.svg" width="1200" alt="Deal Desk · See what a new promise would displace before you approve it.">
 </picture></h1>
 
-**Price the commitments, then check how long the seller can wait for a reply.** Deal Desk compares competing offers under shared capacity. Its Wait or Act module checks the fallback deadline against those exact terms.
+**Plan scarce specialist capacity before promising a date.** Compare the contribution of conflicting commitments, identify the smallest release and check how long a seller can wait for an answer. The solver accepts up to six jobs, three alternatives per job and four one-unit pools in USD.
+
+[Verify the complete offer with a separate reference](docs/combined.md#verify-a-specific-offer) · [Use your own quote](docs/export-fields.md)
 
 ```sh
-python -I -B -S agent.py combined example
+python -I -B -S agent.py combined example --strict
 ```
 
 The example puts **$790** at stake. A reply can take up to **two minutes** before the fallback closes. If the quote and response policy disagree, the review stops.
