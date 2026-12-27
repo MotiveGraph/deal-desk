@@ -13,6 +13,10 @@ python -I -B -S agent.py combined example --strict
 
 The example puts **$790** at stake. A reply can take up to **two minutes** before the fallback closes. If the quote and response policy disagree, the review stops.
 
+**Try with a coding agent**
+
+> Run the strict example. Show what the new promise would displace, the cost of keeping both commitments and when the fallback expires. Keep approval with the decision owner.
+
 [**Run with your exports**](docs/combined.md) · [Wait or Act](wait-or-act/README.md) · [CSV templates](docs/export-fields.md) · [Agent starter](docs/starter.md)
 
 ## What the approvals cost together
