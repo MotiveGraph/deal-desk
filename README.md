@@ -30,6 +30,8 @@ In the fictional schedule, either promise alone costs nothing. Keeping both cost
 
 [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
+[Race two offers offline](docs/concurrent-offers.md) with `python -I -B -S concurrent_offers.py`. See why a revision can fit the schedule and still reveal a private booking.
+
 Run the calculation directly on [six quote rows](examples/approvals.csv).
 
 ```sh
